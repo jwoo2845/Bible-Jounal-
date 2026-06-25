@@ -1,0 +1,969 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500&display=swap');
+
+:root{
+--navy:#001a2c;
+--deep-teal:#003040;
+--slate:#5b8384;
+--sage:#8bb4ae;
+--mist:#d3d9d8;
+--white:#ffffff;
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+.logo{
+    font-weight: 600;
+    letter-spacing: 2px;
+}
+
+body{
+background:var(--mist);
+font-family:'Inter',sans-serif;
+color:var(--navy);
+
+min-height:100vh;
+
+padding:30px;
+}
+
+nav{
+    max-width:1200px;
+    margin:0 auto 30px;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+nav ul{
+    display:flex;
+    gap:30px;
+    list-style:none;
+}
+
+nav a{
+    text-decoration:none;
+    color:var(--deep-teal);
+    font-weight:500;
+    transition:.2s;
+}
+
+nav a:hover{
+    color:var(--slate);
+}
+
+
+.hero{
+max-width:800px;
+margin:60px auto 40px auto;
+text-align:center;
+}
+
+.hero-verse{
+font-family:'Cormorant Garamond',serif;
+font-size:1.8rem;
+font-style:italic;
+color:var(--slate);
+margin-bottom:15px;
+}
+
+.hero h1{
+font-family:'Cormorant Garamond',serif;
+font-size:3.5rem;
+letter-spacing:1px;
+font-weight:500;
+}
+
+.hero-subtitle{
+color:var(--slate);
+margin-top:10px;
+}
+
+header{
+text-align:center;
+margin-bottom:30px;
+}
+
+.date{
+margin-bottom:15px;
+letter-spacing:2px;
+text-transform:uppercase;
+font-size:.8rem;
+}
+
+select{
+padding:12px 18px;
+border:none;
+border-radius:12px;
+}
+
+#cardsContainer{
+max-width:1300px;
+margin:auto;
+
+display:grid;
+grid-template-columns:repeat(3,1fr);
+
+gap:24px;
+}
+
+.card-container{
+height:380px;
+perspective:1500px;
+}
+
+.card{
+width:100%;
+height:100%;
+
+position:relative;
+
+transform-style:preserve-3d;
+transition:transform .8s ease;
+
+cursor:pointer;
+}
+
+.card:hover{
+transform:translateY(-4px);
+}
+
+.card.flipped{
+transform:rotateY(180deg);
+}
+
+.card-front,
+.card-back{
+
+position:absolute;
+
+width:100%;
+height:100%;
+
+border-radius:24px;
+
+backface-visibility:hidden;
+
+overflow:hidden;
+
+box-shadow:
+0 15px 35px rgba(0,0,0,.08);
+
+}
+
+
+
+.card-front{
+    background:
+    linear-gradient(
+        rgba(0,26,44,.35),
+        rgba(0,48,64,.75)
+    ),
+    url("https://images.unsplash.com/photo-1500375592092-40eb2168fd21?w=1200");
+
+    background-size:cover;
+    background-position:center;
+
+    display:flex;
+    flex-direction: column;
+
+    padding:30px;
+}
+
+.card-content{
+    width:100%;
+    text-align:left;
+    color:white;
+}
+
+.card-label{
+    font-size:.7rem;
+    letter-spacing:4px;
+    text-transform:uppercase;
+
+    opacity:.8;
+
+    margin-bottom:12px;
+}
+
+.reference{
+    font-family:'Cormorant Garamond',serif;
+
+    font-size:2.4rem;
+    font-weight:500;
+    margin-top: 20px;
+    margin-bottom:12px;
+
+    text-align: center;
+}
+
+.tap{
+    font-size:.8rem;
+    letter-spacing:2px;
+    text-transform:uppercase;
+
+    margin-top:20px;
+
+    opacity:.9;
+}
+
+.card-back{
+
+background:var(--deep-teal);
+
+transform:rotateY(180deg);
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+padding:30px;
+
+text-align:center;
+
+color:white;
+}
+
+.verse-text{
+font-family:'Cormorant Garamond',serif;
+font-size:1.8rem;
+line-height:1.5;
+}
+
+.reflect{
+    display:flex;
+    gap:30px;
+
+    max-width:1300px;
+    margin:40px 40px;
+
+    align-items:stretch;
+}
+
+#devotionalContainer,
+#commentsSection{
+    flex:1;
+
+    margin:0;
+
+    background:white;
+
+    padding:35px;
+
+    border-radius:24px;
+
+    box-shadow:
+    0 8px 25px rgba(0,0,0,.08);
+}
+
+#devotionalContainer h2{
+font-family:'Cormorant Garamond',serif;
+font-size:2rem;
+margin-bottom:15px;
+}
+
+#devotionalContainer p{
+line-height:1.8;
+}
+
+#saveComment,
+#saveReflection,
+#savePrayer{
+
+    margin-top:15px;
+
+    background:var(--deep-teal);
+
+    color:white;
+
+    border:none;
+
+    border-radius:12px;
+
+    padding:12px 24px;
+
+    cursor:pointer;
+
+    transition:.2s;
+}
+
+#saveComment:hover,
+#saveReflection:hover,
+#savePrayer:hover{
+
+    background:var(--navy);
+
+}
+
+/* Comments */
+
+#commentsSection h2{
+
+    font-family:'Cormorant Garamond',serif;
+
+    font-size:2rem;
+
+    margin-bottom:10px;
+
+}
+
+.comment-subtitle{
+
+    color:var(--slate);
+
+    margin-bottom:20px;
+
+}
+
+#commentInput{
+
+    width:100%;
+
+    min-height:120px;
+
+    border:none;
+
+    border-radius:16px;
+
+    background:#f6f6f6;
+
+    padding:20px;
+
+    resize:vertical;
+
+    font-family:'Inter',sans-serif;
+
+    font-size:1rem;
+
+}
+
+
+#commentsList{
+
+    margin-top:30px;
+
+}
+
+.comment-card{
+
+    background:#f8f8f8;
+
+    padding:20px;
+
+    border-radius:16px;
+
+    margin-bottom:15px;
+
+}
+
+.comment-date{
+
+    font-size:.8rem;
+
+    color:var(--slate);
+
+    margin-bottom:10px;
+
+}
+
+#reflectionTitle{
+
+    width:100%;
+
+    padding:15px;
+
+    margin-bottom:15px;
+
+    border:none;
+
+    border-radius:16px;
+
+    background:#f6f6f6;
+
+    font-size:1rem;
+
+    font-family:'Inter',sans-serif;
+
+}
+
+#reflectionBox{
+
+    width:100%;
+
+    max-width:900px;
+
+    margin:40px auto;
+
+    background:white;
+
+    padding:35px;
+
+    border-radius:24px;
+
+    box-shadow:
+    0 15px 35px rgba(0,0,0,.08);
+
+}
+
+#reflectionBox h2{
+
+    font-family:'Cormorant Garamond',serif;
+
+    font-size:2rem;
+
+    margin-bottom:10px;
+
+}
+
+#reflectionInput{
+
+    width:100%;
+
+    min-height:150px;
+
+    border:none;
+
+    border-radius:16px;
+
+    background:#f6f6f6;
+
+    padding:20px;
+
+    margin-top:15px;
+
+    resize:vertical;
+
+    font-family:'Inter',sans-serif;
+
+}
+
+
+
+/* Journal page */
+
+#reflectionList{
+
+    max-width:750px;
+
+    margin:0 auto 60px;
+
+    padding:0 20px;
+
+}
+
+.journal-intro{
+
+    max-width:700px;
+
+    margin:15px auto 50px;
+
+    text-align:center;
+
+    color:var(--navy);
+
+    line-height:1.8;
+
+    font-size:1.05rem;
+
+}
+
+.journal-quote{
+
+    font-family:
+    'Cormorant Garamond',
+    serif;
+
+    font-size:1.8rem;
+
+    font-style:italic;
+
+    color:var(--slate);
+
+    margin:20px 0;
+
+}
+
+.journal-entry{
+
+    background:#fffdf8;
+
+    padding:35px;
+
+    margin-bottom:30px;
+    margin-top: 30px;
+
+    border-left:5px solid var(--sage);
+
+    border-radius:16px;
+
+    box-shadow:
+    0 8px 20px rgba(0,0,0,.06);
+
+}
+
+.entry-title{
+
+    font-family:
+    'Cormorant Garamond',
+    serif;
+
+    font-size:2rem;
+
+    color:var(--deep-teal);
+
+    margin-bottom:15px;
+
+}
+
+.entry-date{
+
+    font-family:'Cormorant Garamond',serif;
+
+    font-size:1.4rem;
+
+    color:var(--deep-teal);
+
+    margin-bottom:15px;
+
+}
+
+.entry-text{
+
+    font-family:'Cormorant Garamond',serif;
+
+    font-size:1.3rem;
+
+    line-height:1.9;
+
+    color:var(--navy);
+
+    white-space:pre-wrap;
+
+}
+
+.empty-state{
+
+    text-align:center;
+
+    padding:80px 20px;
+
+    font-family:'Cormorant Garamond',serif;
+
+    font-size:1.5rem;
+
+    color:var(--slate);
+
+}
+
+
+
+/* Prayers */
+#prayerContainer{
+
+    max-width:900px;
+
+    margin:0 auto;
+
+}
+
+#prayerInput{
+
+    width:100%;
+
+    min-height:180px;
+
+    border:none;
+
+    border-radius:20px;
+
+    background:white;
+
+    padding:20px;
+
+    font-family:'Inter',sans-serif;
+
+    resize:vertical;
+
+    box-shadow:
+    0 10px 25px rgba(0,0,0,.08);
+
+}
+
+textarea{
+
+    width:100%;
+
+    border:none;
+
+    border-radius:16px;
+
+    background:#f6f6f6;
+
+    padding:20px;
+
+    resize:vertical;
+
+    font-family:'Inter',sans-serif;
+
+    font-size:1rem;
+
+    outline:none;
+
+}
+
+.answer-btn{
+
+    margin-top:20px;
+
+    background:var(--sage);
+
+    color:var(--navy);
+
+    border:none;
+
+    border-radius:12px;
+
+    padding:10px 18px;
+
+    cursor:pointer;
+
+    font-weight:600;
+
+}
+
+.answer-btn:hover{
+
+    opacity:.9;
+
+}
+
+.mission-section{
+
+    max-width:900px;
+
+    margin:60px auto;
+
+    background:white;
+
+    padding:40px;
+
+    border-radius:24px;
+
+    box-shadow:
+    0 10px 25px rgba(0,0,0,.08);
+
+}
+
+.mission-section h2{
+
+    font-family:'Cormorant Garamond',serif;
+
+    font-size:2.5rem;
+
+    color:var(--deep-teal);
+
+    margin-bottom:20px;
+
+    text-align:center;
+
+}
+
+.mission-section p{
+
+    line-height:1.9;
+
+    margin-bottom:20px;
+
+    font-size:1rem;
+
+}
+
+
+footer{
+
+    margin-top:50px;
+
+    text-align:center;
+
+    padding:25px;
+
+    color:var(--mist);
+
+    background:var(--deep-teal);
+
+    border-radius:16px;
+
+}
+
+
+.memory-verse{
+
+    max-width:900px;
+
+    margin:50px auto;
+
+    text-align:center;
+
+    background:white;
+
+    padding:40px;
+
+    border-radius:24px;
+
+    box-shadow:
+    0 10px 25px rgba(0,0,0,.08);
+
+}
+
+.memory-verse h2{
+
+    font-family:
+    'Cormorant Garamond',
+    serif;
+
+    margin-bottom:20px;
+
+}
+
+.memory-verse p{
+
+    font-family:
+    'Cormorant Garamond',
+    serif;
+
+    font-size:2rem;
+
+    line-height:1.6;
+
+    margin-bottom:15px;
+
+}
+
+.memory-verse span{
+
+    color:var(--slate);
+
+}
+
+
+.gallery-card{
+
+      background:
+    linear-gradient(
+        rgba(229, 234, 238, 0.35),
+        rgba(75, 130, 148, 0.75)
+    ),
+    url("https://images.unsplash.com/photo-1500375592092-40eb2168fd21?w=1200");
+
+    background-size:cover;
+    background-position:center;
+
+    display:block;
+
+    text-decoration:none;
+
+    color:var(--navy);
+
+
+    padding:40px;
+
+    height: 200px;
+
+    border-radius:20px;
+
+    box-shadow:
+    0 10px 25px rgba(0,0,0,.08);
+
+    transition:.3s;
+
+}
+
+.gallery-card:hover{
+
+    transform:
+    translateY(-6px);
+
+}
+
+.gallery-card h2{
+
+    font-family:
+    'Cormorant Garamond',
+    serif;
+
+    color:var(--navy);
+
+    margin-bottom:15px;
+
+}
+
+.gallery-card p{
+
+    color:var(--navy);
+    text-shadow: 2px black;
+
+}
+
+
+
+.verse-theme{
+
+    color:var(--slate);
+
+    text-transform:uppercase;
+
+    letter-spacing:2px;
+
+    margin:10px 0;
+
+}
+
+.verse-hero{
+
+    max-width:900px;
+
+    margin:0 auto 40px;
+
+    background:white;
+
+    padding:50px;
+
+    border-radius:24px;
+
+    text-align:center;
+
+    box-shadow:
+    0 10px 25px rgba(0,0,0,.08);
+
+}
+
+.verse-reference{
+
+    color:var(--slate);
+
+    letter-spacing:4px;
+
+    margin-bottom:20px;
+
+}
+
+.featured-verse{
+
+    font-family:
+    'Cormorant Garamond',
+    serif;
+
+    font-size:2.4rem;
+
+    line-height:1.7;
+
+    color:var(--deep-teal);
+
+}
+
+.reflection-card{
+
+    max-width:900px;
+
+    margin:0 auto 30px;
+
+    background:white;
+
+    padding:35px;
+
+    border-radius:24px;
+
+    box-shadow:
+    0 8px 20px rgba(0,0,0,.08);
+
+}
+
+.reflection-card h2{
+
+    font-family:
+    'Cormorant Garamond',
+    serif;
+
+    font-size:2rem;
+
+    color:var(--deep-teal);
+
+    margin-bottom:15px;
+
+}
+
+.reflection-card p{
+
+    line-height:1.9;
+
+}
+
+.scripture-list{
+
+    padding-left:25px;
+
+    line-height:2;
+
+}
+
+.back-link{
+
+    display:inline-block;
+
+    text-decoration:none;
+
+    color:white;
+
+    background:var(--deep-teal);
+
+    padding:12px 24px;
+
+    border-radius:12px;
+
+    transition:.2s;
+
+}
+
+.back-link:hover{
+
+    background:var(--navy);
+
+}
+
+
+
+
+@media (max-width:1000px){
+
+    body{
+        padding:20px;
+    }
+
+    #cardsContainer{
+        grid-template-columns:1fr;
+        max-width:600px;
+    }
+
+    .reflect{
+        flex-direction:column;
+    }
+
+    .card-container{
+        height:340px;
+    }
+
+    .hero h1{
+        font-size:3rem;
+    }
+
+    nav{
+        flex-direction:column;
+        gap:15px;
+    }
+}
+

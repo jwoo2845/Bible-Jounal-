@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bible Verse Journal</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <nav>
+
+        <div class="logo">
+            BIBLE JOURNAL
+        </div>
+
+            <ul>
+                <li>
+                    <a href="index.html">
+                        Today
+                    </a>
+                </li>
+
+                <li><a href="gallery.html">Gallery</a></li>
+
+                <li>
+                    <a href="journal.html">
+                        My Journal
+                    </a>
+                </li>
+
+                <li>
+                    <a href="prayers.html">
+                        Prayers
+                    </a>
+                </li>
+            </ul>
+
+    </nav>
+
+<hr>
+
+    <section class="hero">
+
+        <p class="hero-verse">
+        "Thy word is a lamp unto my feet,
+        and a light unto my path."
+        </p>
+
+        <h1>Daily Scripture</h1>
+
+        <p class="hero-subtitle">
+        Three verses selected for reflection,
+        encouragement and prayer.
+        </p>
+
+    </section>
+
+    <header>
+
+        <p class="date" id="currentDate"></p>
+
+        <div class="version-wrapper">
+
+        <select id="versionSelect">
+
+        <option value="en-kjv">
+        King James Version
+        </option>
+
+        <option value="en-asv">
+        American Standard Version
+        </option>
+
+        </select>
+
+        </div>
+
+    </header>
+
+    <section id="cardsContainer"></section>
+
+    <div class="reflect">
+        <section id="devotionalContainer">
+
+            <h2>Listen....</h2>
+        <hr>
+
+            <p>
+                Take a few moments today to reflect
+                on the verses above. Consider how
+                God's Word applies to your current
+                season and what truth you can carry
+                with you throughout the day.
+            </p>
+
+        </section>
+
+
+        <section id="reflectionBox">
+
+            <h2>Today's Reflection</h2>
+
+            <hr>
+
+            <p class="comment-subtitle">
+                Write down what stood out to you today.
+            </p>
+
+            <input
+            type="text"
+            id="reflectionTitle"
+            placeholder="Reflection Title"/>
+
+            <textarea
+                id="reflectionInput"
+                placeholder="What is God teaching you through these verses?"
+            ></textarea>
+
+            <button id="saveReflection">
+                Save Reflection
+            </button>
+
+        </section>
+
+    </div>
+    
+    <div class="reflect">
+        <section class="mission-section">
+            <h2>My Mission</h2>
+            
+            <p>
+                The purpose of this journal is to create a digital space where I can
+                spend time in God's Word each day through daily scripture readings and
+                personal reflection. Through this journal, I hope to better understand
+                what God is teaching me, record the lessons I learn, and apply biblical
+                truths to my everyday life.
+            </p>
+            
+            <p>
+                More importantly, this journal serves as a place to strengthen and
+                deepen my relationship with God. By taking time to read, reflect,
+                pray, and document my spiritual journey, I can look back on how God
+                has worked in my life and continue growing in faith each day.
+            </p>
+            
+            </section>
+            
+        <section class="memory-verse">
+
+            <h2>Scripture Memory Verse</h2>
+
+            <p>
+                Trust in the Lord with all thine heart;
+                and lean not unto thine own understanding.
+            </p>
+
+            <span>
+                Proverbs 3:5
+            </span>
+
+        </section>
+
+
+    </div>
+
+
+   <footer>
+
+<p>
+Bible Journal © 2026
+</p>
+
+<p>
+Created by Jada
+</p>
+
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
+
